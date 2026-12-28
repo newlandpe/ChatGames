@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Newlandpe\ChatGames\game;
+
+use function count;
+use function mt_rand;
+
+final class WordTypeGenerator implements ChallengeGenerator {
+
+	private ?string $lastWordId = null;
+
+	public function __construct(
+		private readonly LocalizedContent $content
+	) {}
+
+	public function getType() : GameType {
+		return GameType::WORD_TYPE;
+	}
+
+	public function generate() : ?Challenge {
+		$ids = $this->content->getWordIds();
+		if ($ids === []) {
+			return null;
+		}
+
+		$candidates = $ids;
+		if (count($ids) > 1 && $this->lastWordId !== null) {
+			$filtered = [];
+			foreach ($ids as $id) {
+				if ($id !== $this->lastWordId) {
+					$filtered[] = $id;
+				}
+			}
+			if ($filtered !== []) {
+				$candidates = $filtered;
+			}
+		}
+
+		$wordId = $candidates[mt_rand(0, count($candidates) - 1)];
+		$this->lastWordId = $wordId;
+
+		/** @var array<string, array<string, string>> $promptArgs */
+		$promptArgs = [];
+		/** @var array<string, list<string>> $answers */
+		$answers = [];
+		/** @var array<string, string> $display */
+		$display = [];
+
+		foreach ($this->content->getLocales() as $locale) {
+			$word = $this->content->getWord($locale, $wordId);
+			if ($word === null) {
+				continue;
+			}
+			$promptArgs[$locale] = ["word" => $word];
+			$answers[$locale] = [$word];
+			$display[$locale] = $word;
+		}
+
+		if ($answers === []) {
+			return null;
+		}
+
+		return new Challenge(
+			GameType::WORD_TYPE,
+			"messages.prompt.word_type",
+			$this->content->getDefaultLocale(),
+			$promptArgs,
+			$answers,
+			$display
+		);
+	}
+}
