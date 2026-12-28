@@ -1,0 +1,57 @@
+# Default fallback language when a player's locale has no translation file.
+# Automatically uses LanguageManager if installed, otherwise client locale.
+language: en_US
+
+# Seconds between automatic chat game rounds.
+interval: 300
+
+# Seconds players have to solve an active round.
+timeout: 60
+
+# Minimum number of online players required to start automatic rounds.
+min_players: 2
+
+# Hide the winning player's chat message from public chat.
+hide_winning_message: false
+
+rewards:
+  # Supported values: auto, none, economyapi, bedrockeconomy, simpleeconomy, economyproviderapi
+  economy: auto
+  # Backend name for EconomyProviderAPI (ignored for other providers).
+  economy_backend: ""
+  currency_symbol: "$"
+  money:
+    min: 50
+    max: 150
+  # Console commands run on win. Placeholders: {player}, {amount}, {game}
+  commands: []
+
+games:
+  math:
+    enabled: true
+    weight: 3
+    addition:
+      min: 10
+      max: 250
+    subtraction:
+      min: 10
+      max: 250
+    multiplication:
+      min_a: 2
+      max_a: 20
+      min_b: 2
+      max_b: 50
+  word_type:
+    enabled: true
+    weight: 2
+  word_scramble:
+    enabled: true
+    weight: 2
+  guess_number:
+    enabled: true
+    weight: 2
+    min: 1
+    max: 20
+  quiz:
+    enabled: true
+    weight: 3
