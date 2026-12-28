@@ -1,5 +1,4 @@
 # Default fallback language when a player's locale has no translation file.
-# Automatically uses LanguageManager if installed, otherwise client locale.
 language: en_US
 
 # Seconds between automatic chat game rounds.
