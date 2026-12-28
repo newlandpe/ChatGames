@@ -1,0 +1,135 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Newlandpe\ChatGames;
+
+use Newlandpe\ChatGames\command\ChatGameCommand;
+use Newlandpe\ChatGames\economy\EconomyFactory;
+use Newlandpe\ChatGames\economy\RewardDispatcher;
+use Newlandpe\ChatGames\game\ChallengeGenerator;
+use Newlandpe\ChatGames\game\GameType;
+use Newlandpe\ChatGames\game\GuessNumberGenerator;
+use Newlandpe\ChatGames\game\LocalizedContent;
+use Newlandpe\ChatGames\game\MathGenerator;
+use Newlandpe\ChatGames\game\QuizGenerator;
+use Newlandpe\ChatGames\game\WordScrambleGenerator;
+use Newlandpe\ChatGames\game\WordTypeGenerator;
+use Newlandpe\ChatGames\listener\ChatListener;
+use Newlandpe\ChatGames\manager\ChatGameManager;
+use Newlandpe\ChatGames\manager\ConfigManager;
+use Newlandpe\Language\DefaultLocaleResolver;
+use Newlandpe\Language\LanguageLoader;
+use Newlandpe\Language\PluginTranslator;
+use pocketmine\plugin\PluginBase;
+use RuntimeException;
+
+final class Main extends PluginBase {
+
+	private PluginTranslator $translator;
+	private ConfigManager $configManager;
+	private ChatGameManager $gameManager;
+
+	protected function onEnable() : void {
+		$this->saveDefaultConfig();
+		$this->saveResource("languages/en_US.yml");
+		$this->saveResource("languages/uk_UA.yml");
+
+		$this->loadComponents(false);
+
+		$this->getServer()->getPluginManager()->registerEvents(new ChatListener($this), $this);
+		$this->getServer()->getCommandMap()->register($this->getName(), new ChatGameCommand($this));
+		$this->gameManager->startScheduler();
+	}
+
+	protected function onDisable() : void {
+		$this->gameManager->stopScheduler();
+		$this->gameManager->stopActiveRound("shutdown", false);
+	}
+
+	public function reload() : void {
+		$this->gameManager->stopScheduler();
+		$this->gameManager->stopActiveRound("reload", false);
+		$this->reloadConfig();
+		$this->loadComponents(true);
+		$this->gameManager->startScheduler();
+	}
+
+	private function loadComponents(bool $reconfigure) : void {
+		$this->configManager = new ConfigManager($this->getConfig());
+		$defaultLocale = $this->configManager->getDefaultLanguage();
+
+		$languages = LanguageLoader::loadFromDirectory($this->getDataFolder() . "languages");
+		$localeResolver = new DefaultLocaleResolver();
+		$this->translator = new PluginTranslator($this, $languages, $localeResolver, $defaultLocale);
+		$content = new LocalizedContent($languages, $this->translator->getDefaultLocale());
+
+		$economyProvider = null;
+		try {
+			$economyProvider = EconomyFactory::create(
+				$this->getServer()->getPluginManager(),
+				$this->configManager->getEconomyChoice(),
+				$this->configManager->getEconomyBackend()
+			);
+		} catch (RuntimeException $error) {
+			$this->getLogger()->warning($error->getMessage() . ". Money rewards are disabled.");
+		}
+
+		$rewards = new RewardDispatcher(
+			$this->getServer(),
+			$economyProvider,
+			$this->configManager->getMinMoney(),
+			$this->configManager->getMaxMoney(),
+			$this->configManager->getRewardCommands(),
+			$this->configManager->getCurrencySymbol()
+		);
+
+		/** @var array<string, ChallengeGenerator> $generators */
+		$generators = [
+			GameType::MATH->value => new MathGenerator(
+				$this->configManager->getMathAdditionRange(),
+				$this->configManager->getMathSubtractionRange(),
+				$this->configManager->getMathMultiplicationRanges(),
+				$this->translator->getDefaultLocale()
+			),
+			GameType::WORD_TYPE->value => new WordTypeGenerator($content),
+			GameType::WORD_SCRAMBLE->value => new WordScrambleGenerator($content),
+			GameType::GUESS_NUMBER->value => new GuessNumberGenerator(
+				$this->configManager->getGuessRange(),
+				$this->translator->getDefaultLocale()
+			),
+			GameType::QUIZ->value => new QuizGenerator($content),
+		];
+
+		if ($reconfigure) {
+			$this->gameManager->configure(
+				$this->configManager,
+				$this->translator,
+				$localeResolver,
+				$rewards,
+				$generators
+			);
+		} else {
+			$this->gameManager = new ChatGameManager(
+				$this,
+				$this->configManager,
+				$this->translator,
+				$localeResolver,
+				$rewards,
+				$generators
+			);
+		}
+	}
+
+	public function getTranslator() : PluginTranslator {
+		return $this->translator;
+	}
+
+	public function getConfigManager() : ConfigManager {
+		return $this->configManager;
+	}
+
+	public function getGameManager() : ChatGameManager {
+		return $this->gameManager;
+	}
+}
