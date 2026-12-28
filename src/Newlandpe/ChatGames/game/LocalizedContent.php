@@ -47,7 +47,7 @@ final class LocalizedContent {
 			$rawWords = $content["words"] ?? null;
 			if (is_array($rawWords)) {
 				foreach ($rawWords as $wordId => $word) {
-					if ((is_string($wordId) || is_int($wordId)) && is_string($word)) {
+					if (is_string($word)) {
 						$trimmed = trim($word);
 						if ($trimmed !== "") {
 							$this->words[$locale][(string) $wordId] = $trimmed;
@@ -59,7 +59,7 @@ final class LocalizedContent {
 			$rawQuizzes = $content["quizzes"] ?? null;
 			if (is_array($rawQuizzes)) {
 				foreach ($rawQuizzes as $quizId => $entry) {
-					if ((!is_string($quizId) && !is_int($quizId)) || !is_array($entry)) {
+					if (!is_array($entry)) {
 						continue;
 					}
 					$parsed = self::parseQuiz($entry);

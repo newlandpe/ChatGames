@@ -70,7 +70,7 @@ final class ChatGameCommand extends Command implements PluginOwned {
 
 		if (!$manager->startRound($forcedType, false)) {
 			return $this->sendLocalized($sender, "messages.command.start_failed", [
-				"type" => $forcedType?->value ?? "random",
+				"type" => $forcedType !== null ? $forcedType->value : "random",
 			]);
 		}
 
@@ -78,7 +78,7 @@ final class ChatGameCommand extends Command implements PluginOwned {
 		$locale = $this->resolveLocale($sender);
 		$gameName = $active !== null
 			? $this->plugin->getTranslator()->translate($locale, "messages.game_names." . $active->getType()->value)
-			: ($forcedType?->value ?? "random");
+			: ($forcedType !== null ? $forcedType->value : "random");
 
 		return $this->sendLocalized($sender, "messages.command.started", [
 			"game" => $gameName,
