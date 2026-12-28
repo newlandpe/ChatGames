@@ -15,6 +15,8 @@ A PocketMine-MP 5 plugin that runs automated, per-player localized chat mini-gam
 
 ## Installation
 
+Install ChatGames on your PocketMine-MP server by following these steps:
+
 1. Download `ChatGames.phar` from the [releases](https://github.com/newlandpe/ChatGames/releases) page (or build it from source with `libLanguage ^0.3.1`).
 2. Place `ChatGames.phar` into your server's `plugins/` directory.
 3. Optionally install `LanguageManager` for per-player language overrides and any supported economy plugin (`EconomyAPI`, `BedrockEconomy`, `SimpleEconomy`, or `EconomyProviderAPIPlugin`) for money rewards.
