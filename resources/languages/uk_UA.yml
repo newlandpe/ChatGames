@@ -1,0 +1,117 @@
+prefix: "&8[&6ChatGames&8]&r "
+
+messages:
+  prompt:
+    math: "Розв'яжіть: &e%expression% &7= ?"
+    word_type: "Напишіть слово: &e%word%"
+    word_scramble: "Складіть слово з літер: &e%scrambled%"
+    guess_number: "Вгадайте число від &e%min%&r до &e%max%&r!"
+    quiz: "&e%question%"
+  round:
+    start: "%prefix%%prompt% &8(&7%timeout%с&8)"
+    win_money: "%prefix%&e%player% &aпереміг за &e%time%с&a! Відповідь: &f%answer% &7(+&6%currency%%amount%&7)"
+    win_no_money: "%prefix%&e%player% &aпереміг за &e%time%с&a! Відповідь: &f%answer%"
+    timeout: "%prefix%&cЧас вийшов! Правильна відповідь: &f%answer%"
+    stopped: "%prefix%&eАктивну чат-гру зупинено."
+  command:
+    description: "Керування чат-іграми"
+    usage: "%prefix%&cВикористання: /chatgame <start [type]|stop|reload>"
+    no_permission: "%prefix%&cУ вас немає прав для цієї команди."
+    started: "%prefix%&aЗапущено раунд чат-гри &e%game%&a."
+    already_running: "%prefix%&cРаунд чат-гри вже триває."
+    unknown_type: "%prefix%&cНевідомий або вимкнений тип гри &e%type%&c. Доступні: &f%types%"
+    start_failed: "%prefix%&cНе вдалося згенерувати завдання для &e%type%&c."
+    not_running: "%prefix%&cЗараз немає активної чат-гри."
+    reloaded: "%prefix%&aКонфігурацію та переклади ChatGames перезавантажено."
+  game_names:
+    math: "Математика"
+    word_type: "Швидкий набір"
+    word_scramble: "Анаграма"
+    guess_number: "Вгадай число"
+    quiz: "Вікторина"
+
+content:
+  words:
+    diamond: "діамант"
+    emerald: "смарагд"
+    obsidian: "обсидіан"
+    netherite: "незерит"
+    redstone: "редстоун"
+    creeper: "кріпер"
+    enderman: "ендермен"
+    skeleton: "скелет"
+    villager: "селянин"
+    enchantment: "зачарування"
+    pickaxe: "кайло"
+    beacon: "маяк"
+    elytra: "елітри"
+    trident: "тризубець"
+    bedrock: "бедрок"
+    phantom: "фантом"
+    warden: "варден"
+    amethyst: "аметист"
+    axolotl: "аксолотль"
+    blaze: "блейз"
+    ghast: "гаст"
+    portal: "портал"
+    compass: "компас"
+    crafting: "крафтинг"
+    fortress: "фортеця"
+  quizzes:
+    bedrock_year:
+      question: "У якому році вперше вийшов Minecraft Bedrock?"
+      answers:
+        - "2011"
+    nether_portal_block:
+      question: "З якого блоку будується рамка порталу в Незер?"
+      answers:
+        - "обсидіан"
+    stack_size:
+      question: "Скільки предметів поміщається у стандартний стак?"
+      answers:
+        - "64"
+    creeper_fear:
+      question: "Якого моба бояться кріпери?"
+      answers:
+        - "кіт"
+        - "кішка"
+        - "оцелот"
+    wither_skulls:
+      question: "Скільки черепів візер-скелета потрібно для прикликання Візера?"
+      answers:
+        - "3"
+    end_dragon_dimension:
+      question: "У якому вимірі живе Дракон Енду?"
+      answers:
+        - "енд"
+        - "край"
+    basket_eggs:
+      question: "Фермер ніс у кошику {n} яєць, але дно відпало. Скільки яєць залишилося в кошику?"
+      params:
+        n: [9, 100]
+      answers:
+        - "0"
+    shared_hours:
+      question: "Двоє гравців грали разом {n} год поспіль. Скільки годин грав кожен із них?"
+      params:
+        n: [2, 6]
+      answers:
+        - "{n}"
+    birds_on_tree:
+      question: "На дереві сиділи 2 сороки, {n} горобців і 2 білки. Раптом 2 горобці полетіли. Скільки птахів залишилося на дереві?"
+      params:
+        n: [2, 6]
+      answers:
+        - "{n}"
+    seven_brothers:
+      question: "У семи братів по одній сестриці. Скільки всього дітей у сім'ї?"
+      answers:
+        - "8"
+    fruit_basket:
+      question: "Бабуся купила 2 пари туфель, 3 яблука і 5 груш, а 1 пару туфель подарувала. Скільки фруктів купила бабуся?"
+      answers:
+        - "8"
+    four_rabbits:
+      question: "До двох зайців приєдналися ще 2 сусіди, і кожен з'їв по 5 морквин. Скільки всього морквин з'їли зайці?"
+      answers:
+        - "20"
