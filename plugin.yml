@@ -1,0 +1,24 @@
+name: ChatGames
+main: Newlandpe\ChatGames\Main
+version: 1.0.0
+api: 5.0.0
+author: ChernegaSergiy
+description: "Runs automated, per-player localized chat mini-games with rewards."
+website: https://github.com/newlandpe/ChatGames
+softdepend:
+  - LanguageManager
+  - EconomyAPI
+  - BedrockEconomy
+  - SimpleEconomy
+  - EconomyProviderAPIPlugin
+
+permissions:
+  chatgames.command.start:
+    description: Allows starting a chat game round manually
+    default: op
+  chatgames.command.stop:
+    description: Allows stopping the active chat game round
+    default: op
+  chatgames.command.reload:
+    description: Allows reloading ChatGames configuration and languages
+    default: op
