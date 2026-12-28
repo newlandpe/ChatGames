@@ -1,0 +1,116 @@
+prefix: "&8[&6ChatGames&8]&r "
+
+messages:
+  prompt:
+    math: "Solve: &e%expression% &7= ?"
+    word_type: "Type the word: &e%word%"
+    word_scramble: "Unscramble the word: &e%scrambled%"
+    guess_number: "Guess a number between &e%min%&r and &e%max%&r!"
+    quiz: "&e%question%"
+  round:
+    start: "%prefix%%prompt% &8(&7%timeout%s&8)"
+    win_money: "%prefix%&e%player% &awon in &e%time%s&a! Answer: &f%answer% &7(+&6%currency%%amount%&7)"
+    win_no_money: "%prefix%&e%player% &awon in &e%time%s&a! Answer: &f%answer%"
+    timeout: "%prefix%&cTime is up! The answer was: &f%answer%"
+    stopped: "%prefix%&eThe active chat game was stopped."
+  command:
+    description: "Manage chat mini-games"
+    usage: "%prefix%&cUsage: /chatgame <start [type]|stop|reload>"
+    no_permission: "%prefix%&cYou do not have permission to use this command."
+    started: "%prefix%&aStarted a &e%game% &achat game round."
+    already_running: "%prefix%&cA chat game round is already in progress."
+    unknown_type: "%prefix%&cUnknown or disabled game type &e%type%&c. Available: &f%types%"
+    start_failed: "%prefix%&cCould not generate a challenge for &e%type%&c."
+    not_running: "%prefix%&cThere is no active chat game round."
+    reloaded: "%prefix%&aChatGames configuration and languages reloaded."
+  game_names:
+    math: "Math"
+    word_type: "Fast Type"
+    word_scramble: "Word Scramble"
+    guess_number: "Guess the Number"
+    quiz: "Quiz"
+
+content:
+  words:
+    diamond: "diamond"
+    emerald: "emerald"
+    obsidian: "obsidian"
+    netherite: "netherite"
+    redstone: "redstone"
+    creeper: "creeper"
+    enderman: "enderman"
+    skeleton: "skeleton"
+    villager: "villager"
+    enchantment: "enchantment"
+    pickaxe: "pickaxe"
+    beacon: "beacon"
+    elytra: "elytra"
+    trident: "trident"
+    bedrock: "bedrock"
+    phantom: "phantom"
+    warden: "warden"
+    amethyst: "amethyst"
+    axolotl: "axolotl"
+    blaze: "blaze"
+    ghast: "ghast"
+    portal: "portal"
+    compass: "compass"
+    crafting: "crafting"
+    fortress: "fortress"
+  quizzes:
+    bedrock_year:
+      question: "In what year was Minecraft Bedrock first released?"
+      answers:
+        - "2011"
+    nether_portal_block:
+      question: "What block is used to build a Nether portal frame?"
+      answers:
+        - "obsidian"
+    stack_size:
+      question: "How many items fit in a standard Minecraft stack?"
+      answers:
+        - "64"
+    creeper_fear:
+      question: "Which mob are creepers afraid of?"
+      answers:
+        - "cat"
+        - "ocelot"
+    wither_skulls:
+      question: "How many wither skeleton skulls are needed to summon a Wither?"
+      answers:
+        - "3"
+    end_dragon_dimension:
+      question: "In which dimension does the Ender Dragon live?"
+      answers:
+        - "the end"
+        - "end"
+    basket_eggs:
+      question: "A farmer carried {n} eggs in a basket, and the bottom fell out. How many eggs are left in the basket?"
+      params:
+        n: [9, 100]
+      answers:
+        - "0"
+    shared_hours:
+      question: "Two players played together for {n} hours straight. How many hours did each of them play?"
+      params:
+        n: [2, 6]
+      answers:
+        - "{n}"
+    birds_on_tree:
+      question: "2 magpies, {n} sparrows, and 2 squirrels sit on a tree. 2 sparrows fly away. How many birds remain on the tree?"
+      params:
+        n: [2, 6]
+      answers:
+        - "{n}"
+    seven_brothers:
+      question: "Seven brothers each have one sister. How many children are in the family?"
+      answers:
+        - "8"
+    fruit_basket:
+      question: "Grandma bought 2 pairs of shoes, 3 apples, and 5 pears, and gave 1 pair of shoes away. How many fruits did she buy?"
+      answers:
+        - "8"
+    four_rabbits:
+      question: "Two rabbits were joined by 2 neighbors, and each ate 5 carrots. How many carrots were eaten in total?"
+      answers:
+        - "20"
