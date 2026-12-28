@@ -37,18 +37,20 @@ use Newlandpe\ChatGames\game\MathGenerator;
 use Newlandpe\ChatGames\game\QuizGenerator;
 use Newlandpe\ChatGames\game\WordScrambleGenerator;
 use Newlandpe\ChatGames\game\WordTypeGenerator;
+use Newlandpe\ChatGames\i18n\PrefixedTranslator;
 use Newlandpe\ChatGames\listener\ChatListener;
 use Newlandpe\ChatGames\manager\ChatGameManager;
 use Newlandpe\ChatGames\manager\ConfigManager;
 use Newlandpe\Language\DefaultLocaleResolver;
 use Newlandpe\Language\LanguageLoader;
 use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\plugin\PluginBase;
 use RuntimeException;
 
 final class Main extends PluginBase {
 
-	private PluginTranslator $translator;
+	private TranslatorInterface $translator;
 	private ConfigManager $configManager;
 	private ChatGameManager $gameManager;
 
@@ -83,7 +85,7 @@ final class Main extends PluginBase {
 
 		$languages = LanguageLoader::loadFromDirectory($this->getDataFolder() . "languages");
 		$localeResolver = new DefaultLocaleResolver();
-		$this->translator = new PluginTranslator($this, $languages, $localeResolver, $defaultLocale);
+		$this->translator = new PrefixedTranslator(new PluginTranslator($this, $languages, $localeResolver, $defaultLocale));
 		$content = new LocalizedContent($languages, $this->translator->getDefaultLocale());
 
 		$economyProvider = null;
@@ -143,7 +145,7 @@ final class Main extends PluginBase {
 		}
 	}
 
-	public function getTranslator() : PluginTranslator {
+	public function getTranslator() : TranslatorInterface {
 		return $this->translator;
 	}
 

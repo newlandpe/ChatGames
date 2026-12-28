@@ -35,7 +35,7 @@ use Newlandpe\ChatGames\game\Challenge;
 use Newlandpe\ChatGames\game\ChallengeGenerator;
 use Newlandpe\ChatGames\game\GameType;
 use Newlandpe\Language\LocaleResolverInterface;
-use Newlandpe\Language\PluginTranslator;
+use Newlandpe\Language\TranslatorInterface;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
 use pocketmine\scheduler\ClosureTask;
@@ -59,7 +59,7 @@ final class ChatGameManager {
 	public function __construct(
 		private readonly PluginBase $plugin,
 		private ConfigManager $config,
-		private PluginTranslator $translator,
+		private TranslatorInterface $translator,
 		private LocaleResolverInterface $localeResolver,
 		private RewardDispatcher $rewards,
 		private array $generators
@@ -70,7 +70,7 @@ final class ChatGameManager {
 	 */
 	public function configure(
 		ConfigManager $config,
-		PluginTranslator $translator,
+		TranslatorInterface $translator,
 		LocaleResolverInterface $localeResolver,
 		RewardDispatcher $rewards,
 		array $generators
@@ -166,7 +166,6 @@ final class ChatGameManager {
 		$this->broadcastLocalized(function(string $locale) use ($challenge, $timeout) : string {
 			$prompt = $this->translator->translate($locale, $challenge->getPromptKey(), $challenge->getPromptArgs($locale));
 			return $this->translator->translate($locale, "messages.round.start", [
-				"prefix" => $this->translator->translate($locale, "prefix"),
 				"prompt" => $prompt,
 				"timeout" => (string) $timeout,
 			]);
@@ -195,9 +194,7 @@ final class ChatGameManager {
 
 		if ($announce) {
 			$this->broadcastLocalized(function(string $locale) : string {
-				return $this->translator->translate($locale, "messages.round.stopped", [
-					"prefix" => $this->translator->translate($locale, "prefix"),
-				]);
+				return $this->translator->translate($locale, "messages.round.stopped");
 			});
 		}
 
@@ -251,7 +248,6 @@ final class ChatGameManager {
 		$this->broadcastLocalized(function(string $locale) use ($challenge, $winnerName, $formattedTime, $formattedAmount, $currency, $hasMoney) : string {
 			$key = $hasMoney ? "messages.round.win_money" : "messages.round.win_no_money";
 			return $this->translator->translate($locale, $key, [
-				"prefix" => $this->translator->translate($locale, "prefix"),
 				"player" => $winnerName,
 				"time" => $formattedTime,
 				"answer" => $challenge->getDisplayAnswer($locale),
@@ -276,7 +272,6 @@ final class ChatGameManager {
 
 		$this->broadcastLocalized(function(string $locale) use ($challenge) : string {
 			return $this->translator->translate($locale, "messages.round.timeout", [
-				"prefix" => $this->translator->translate($locale, "prefix"),
 				"answer" => $challenge->getDisplayAnswer($locale),
 			]);
 		});

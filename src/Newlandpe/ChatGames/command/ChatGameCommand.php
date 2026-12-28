@@ -146,7 +146,6 @@ final class ChatGameCommand extends Command implements PluginOwned {
 	private function sendLocalized(CommandSender $sender, string $key, array $args = []) : bool {
 		$translator = $this->plugin->getTranslator();
 		$locale = $this->resolveLocale($sender);
-		$args["prefix"] = $translator->translate($locale, "prefix");
 		$sender->sendMessage($translator->translate($locale, $key, $args, $sender));
 		return true;
 	}
