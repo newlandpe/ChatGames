@@ -1,3 +1,5 @@
+<img src=".github/logo.png" align="right" width="128" alt="ChatGames logo">
+
 # ChatGames
 
 [![Build](https://github.com/newlandpe/ChatGames/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ChatGames/actions/workflows/build.yml)
