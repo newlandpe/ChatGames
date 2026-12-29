@@ -1,6 +1,4 @@
-# <img src=".github/logo.png" align="right" width="128" alt="ChatGames logo">ChatGames
-
-[![Build](https://github.com/newlandpe/ChatGames/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ChatGames/actions/workflows/build.yml)
+# <img src=".github/logo.png" align="right" width="128" alt="ChatGames logo">ChatGames [![Build](https://github.com/newlandpe/ChatGames/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/ChatGames/actions/workflows/build.yml)
 
 A PocketMine-MP 5 plugin that runs automated, per-player localized chat mini-games with configurable rewards and a developer event API.
 
